@@ -1,7 +1,16 @@
 import React from "react";
-import { positions } from "../Data/Data";
+import { useState, useEffect } from "react";
+import axios from "axios";
 
 const Positions = () => {
+  const [allpositions, setallPositions] = useState([]);
+
+  useEffect(() => {
+      axios.get("http://localhost:3002/allPositions").then((response) => {
+          setallPositions(response.data);
+          console.log(response.data);
+        });
+  }, []);
   return (
     <>
       <h3 className="title">Positions (2)</h3>
@@ -21,7 +30,7 @@ const Positions = () => {
           </thead>
 
           <tbody>
-            {positions.map((stock, index) => {
+            {allpositions.map((stock, index) => {
               // ✅ correct calculations
               const curValue = stock.price * stock.qty;
               const investment = stock.avg * stock.qty;
