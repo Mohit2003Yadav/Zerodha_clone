@@ -24,6 +24,7 @@ const BuyActionWindow = ({ uid }) => {
       window.location.reload();
     }).catch((err) => {
       console.error("Error placing order:", err);
+      alert("Order failed! Check console for details. " + (err.response?.data || err.message));
     });
   };
 
